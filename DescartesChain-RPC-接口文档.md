@@ -1,27 +1,50 @@
-
 ## 关于 JSON RPC API
 
-笛卡尔链采用[JSON](http://json.org/)交换数据，它可以表示数字、字符串、值的有序序列和名称/值对的集合，是一种轻量级的数据交换格式，[JSON-RPC](http://www.jsonrpc.org/specification) 是一个轻量级远程过程调用(RPC)协议。这个规范主要定义了一些数据结构和它们的处理规则。它使用JSON作为数据格式。
+笛卡尔链采用[JSON](http://json.org/)交换数据,它可以表示数字、字符串、值的有序序列和名称/值对的集合,是一种轻量级的数据交换格式,[JSON-RPC](http://www.jsonrpc.org/specification) 是一个轻量级远程过程调用(RPC)协议.这个规范主要定义了一些数据结构和它们的处理规则.它使用JSON作为数据格式.
+
+
+
+## JSON-RPC 终端
+
+默认 JSON-RPC 节点: http://localhost:4242
+
+你可以使用`--rpc`,启动 HTTP JSON-RPC
+```bash
+dcarjs --rpc
+```
+
+更改默认端口 (4242) 并监听地址 (localhost):
+
+```bash
+dcarjs --rpc --rpcaddr <ip> --rpcport <portnumber>
+```
+
+如果使用浏览器访问 RPC, 需要开启 CORS（跨域资源共享）否则,JavaScript调用将受到同源策略的限制,导致请求失败:
+
+```bash
+dcarjs --rpc --rpccorsdomain "http://localhost:4242"
+```
+
 
 ## 十六进制值编码
 
-目前有两种传递给JSON的关键数据类型:未格式化的字节数组（unformatted byte arrays）和数量（quantities）。两者都是通过十六进制编码传递的，但是对格式的要求不同:
+目前有两种传递给JSON的关键数据类型:未格式化的字节数组（unformatted byte arrays）和数量（quantities）.两者都是通过十六进制编码传递的,但是对格式的要求不同:
 
-当编码**quantities**时(整数，数字):编码为十六进制，前缀为“0x”，最紧凑的表示(一个例外:"0"表示为“0x0”)。示例:
+当编码**quantities**时(整数,数字):编码为十六进制,前缀为“0x”,最紧凑的表示(一个例外:"0"表示为“0x0”).示例:
 - 0x41 (十进制 65 )
 - 0x400 (十进制 1024 )
 - 错误: 0x (至少应该具备1位数字 - "0" is "0x0")
-- 错误: 0x0400 (不允许有前导零，除了"0x0"，其他十六进制数字不能以"0"开头)
+- 错误: 0x0400 (不允许有前导零,除了"0x0",其他十六进制数字不能以"0"开头)
 - 错误: ff (必须加"0x"前缀)
 
-当编码**UNFORMATTED DATA** (字节数组，hash 值，字节代码数组时）: 编码为十六进制，前缀为“0x”，每个字节有两个十六进制数字. 示例:
+当编码**UNFORMATTED DATA** (字节数组,hash 值,字节代码数组时）: 编码为十六进制,前缀为“0x”,每个字节有两个十六进制数字. 示例:
 - 0x41 (size 1, "A")
 - 0x004200 (size 3, "\0B\0")
 - 0x (size 0, "")
 - 错误: 0xf0f0f (数字必须是偶数)
 - 错误: 004200 (必须加"0x"前缀)
 
-**UNFORMATTED DATA** 还有一种情况，账户地址要加前缀 "Dc",示例：
+**UNFORMATTED DATA** 还有一种情况,账户地址要加前缀 "Dc",示例：
 - Dc30b53866764cf392208c838e387fa64a303e18dc
 
 ## 默认区块参数
@@ -39,6 +62,10 @@
 - `String "earliest"` 最早的/创世区块
 - `String "latest"` - 最新开采的区块
 - `String "pending"` - 挂起状态/交易
+
+## Curl 示例说明
+文档中我们用curl调用 rpc 接口,这是因为 --data 选项将内容类型设置为`application/x-www-form-urlencoding`.你也可以用别的方式来调用 RPC 接口.
+
 
 ## JSON-RPC 方法
 
@@ -70,7 +97,6 @@
 创建新的账户地址
 ##### 参数
 1. `passphrase` - 账户的密码
-2.
 
 ##### 返回值
 `DATA`, 一个20字节的账户地址
@@ -147,7 +173,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_blockNumber","params":[],"i
 
 ##### 参数
 
-1. `DATA`, 要查询的地址，长度20字节
+1. `DATA`, 要查询的地址,长度20字节
 2. `QUANTITY|TAG` - 区块编号的整数, 或者字符串 `"latest"`, `"earliest"` or `"pending"`, 下边是 参数示例
 
 ```js
@@ -209,7 +235,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_gasPrice","params":[],"id":
 ##### 参数
 
 1. `DATA`,  20字节的账户地址
-2. `QUANTITY|TAG` 区块编号，或者字符串：`"latest"`, `"earliest"` or `"pending"`, 参数示例
+2. `QUANTITY|TAG` 区块编号,或者字符串：`"latest"`, `"earliest"` or `"pending"`, 参数示例
 ```js
 params: [
    'Dc30b53866764cf392208c838e387fa64a303e18dc',
@@ -219,7 +245,7 @@ params: [
 
 ##### 返回值
 
-`QUANTITY` 返回一个整数值，当前这个地址发起的交易数量
+`QUANTITY` 返回一个整数值,当前这个地址发起的交易数量
 ##### 示例
 ```js
 // 请求
@@ -240,7 +266,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getTransactionCount","param
 
 #### dcar_getBlockTransactionCountByNumber
 
-指定一个区块号，查询这个区块里的交易数量
+指定一个区块号,查询这个区块里的交易数量
 
 ##### 参数
 
@@ -281,12 +307,12 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getBlockTransactionCountByN
 
   - `Object` 交易对象（可不填）
   - `from`: `DATA`, 发起转账的20字节地址
-  - `to`: `DATA`, 接受转账的20字节地址， (如果是创建合约，此项可不填)
-  - `gas`: `QUANTITY`  转账手续费 (可不填, 默认: 90000)，用于支付给矿工，用不完的部分会退回。
+  - `to`: `DATA`, 接受转账的20字节地址, (如果是创建合约,此项可不填)
+  - `gas`: `QUANTITY`  转账手续费 (可不填, 默认: 90000),用于支付给矿工,用不完的部分会退回.
   - `gasPrice`: `QUANTITY`  - gas价格(可选的, 默认: 由可参与打包的矿工数量和等待打包的交易数量来决定)
   - `value`: `QUANTITY`  - 转账金额
-  - `data`: `DATA`  如果这笔交易是为了创建一个合约，在这个部分填写合约代码。
-  - `nonce`: `QUANTITY`  - (可选的)一个随机数. 如果用户的上一笔交易处于挂起状态，可以在这填写一个与挂起交易相同的随机数，可覆盖之前那笔挂起的交易。
+  - `data`: `DATA`  如果这笔交易是为了创建一个合约,在这个部分填写合约代码.
+  - `nonce`: `QUANTITY`  - (可选的)一个随机数. 如果用户的上一笔交易处于挂起状态,可以在这填写一个与挂起交易相同的随机数,可覆盖之前那笔挂起的交易.
 
 ```js
 params: [{
@@ -301,9 +327,9 @@ params: [{
 
 ##### 返回值
 
-`DATA`, 交易创建成功则返回一个 32 字节的交易 hash 值，如果交易不成功，则不返回任何值
+`DATA`, 交易创建成功则返回一个 32 字节的交易 hash 值,如果交易不成功,则不返回任何值
 
-使用 [dcar_getTransactionReceipt](#dcar_gettransactionreceipt) 可以获得创建的合约地址, 前提是这笔交易已经被确认。
+使用 [dcar_getTransactionReceipt](#dcar_gettransactionreceipt) 可以获得创建的合约地址, 前提是这笔交易已经被确认.
 
 ##### 示例
 ```js
@@ -335,9 +361,9 @@ params: ["0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb97
 
 ##### 返回值
 
-`DATA`, 返回一个32字节的合约hash 地址，如果合约未生效，则不返回任何值
+`DATA`, 返回一个32字节的合约hash 地址,如果合约未生效,则不返回任何值
 
-使用 [dcar_getTransactionReceipt](#dcar_gettransactionreceipt) 可以获得已创建的合约地址, 前提是这笔交易已经被确认。
+使用 [dcar_getTransactionReceipt](#dcar_gettransactionreceipt) 可以获得已创建的合约地址, 前提是这笔交易已经被确认.
 
 ##### 示例
 ```js
@@ -356,16 +382,16 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_sendRawTransaction","params
 
 #### dcar_call
 
-不发起交易的情况下，立即在区块链上执行一条新的**消息调用**（message call）
+不发起交易的情况下,立即在区块链上执行一条新的**消息调用**（message call）
 
 ##### 参数
 
   - `Object` - 消息调用对象
   - `from`: `DATA`, (选填)20字节的发起人地址
   - `to`: `DATA`, 20字节的用于接受交易的地址
-  - `gas`: `QUANTITY`  - (选填) 交易手续费，用于保证交易执行， dcar_call 通常不需要花费gas, 但这个参数在某些情况下是有必要的.
+  - `gas`: `QUANTITY`  - (选填) 交易手续费,用于保证交易执行, dcar_call 通常不需要花费gas, 但这个参数在某些情况下是有必要的.
   - `gasPrice`: `QUANTITY`  - (选填)  gas 的价格
-  - `value`: `QUANTITY`  - (选填) 转账金额，dcar_call不需要填写此项
+  - `value`: `QUANTITY`  - (选填) 转账金额,dcar_call不需要填写此项
   - `data`: `DATA`  - (选填)填写 签名方法的 hash 值和代码
 
   - `QUANTITY|TAG` - 区块编号, 或者字符串： `"latest"`, `"earliest"` or `"pending"`
@@ -391,11 +417,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_call","params":[{see above}
 
 #### dcar_estimateGas
 
-生成并返回一个确保交易完成的 gas 数量，这个数量可能会大大超过完成一笔交易实际所需要的手续费价格，仅仅是一个参考价。
+生成并返回一个确保交易完成的 gas 数量,这个数量可能会大大超过完成一笔交易实际所需要的手续费价格,仅仅是一个参考价.
 
 ##### 参数
 
-和 [dcar_call](#dcar_call) 参数相同，但每个参数都是选填的。如果不填任何参数，会默认使用挂起区块的 gas 数量。 但要注意，这个数量可能不够完成一笔交易，建议用户交易时在这个基础上增加一些 gas 数量。
+和 [dcar_call](#dcar_call) 参数相同,但每个参数都是选填的.如果不填任何参数,会默认使用挂起区块的 gas 数量. 但要注意,这个数量可能不够完成一笔交易,建议用户交易时在这个基础上增加一些 gas 数量.
 ##### 返回值
 
 `QUANTITY` - gas 数量
@@ -423,7 +449,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_estimateGas","params":[{see
 ##### 参数
 
 1. `DATA`, 32字节的区块hash 值
-2. `Boolean` - 如果结果为『true』，返回该区块的全部交易数据；如果结果为『flase』，只返回交易的 hash 值。
+2. `Boolean` - 如果结果为『true』,返回该区块的全部交易数据；如果结果为『flase』,只返回交易的 hash 值.
 
 ```js
 params: [
@@ -439,7 +465,7 @@ params: [
   - `number`: `QUANTITY` - 区块编号. 如果区块挂起该项返回 `null` .
   - `hash`: `DATA`, 32字节的区块哈希值. 如果区块挂起该项返回`null`
   - `parentHash`: `DATA`, 32字节的父块哈希值
-  - `nonce`: `DATA`, 8字节的用于工作量证明的 hash 值 ，如果区块挂起该项返回 `null`
+  - `nonce`: `DATA`, 8字节的用于工作量证明的 hash 值 ,如果区块挂起该项返回 `null`
   - `transactionsRoot`: `DATA`, 32 字节的交易根数据
   - `stateRoot`: `DATA`, 32 字节的区块状态根数据
   - `receiptsRoot`: `DATA`, 32字节的区块收据根数据
@@ -494,7 +520,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getBlockByHash","params":["
 ##### 参数
 
 1. `QUANTITY|TAG` - 区块编号, 或者字符串：`"earliest"`, `"latest"` or `"pending"`
-2. `Boolean` - 如果结果为『ture』，返回该区块的全部交易数据；如果结果为『false』，只返回交易的 hash 值。
+2. `Boolean` - 如果结果为『ture』,返回该区块的全部交易数据；如果结果为『false』,只返回交易的 hash 值.
 
 ```js
 params: [
@@ -536,7 +562,7 @@ params: [
 
   - `Object` - 交易对象, 如果找不到则返回`null`
 
-  - `blockHash`: `DATA`, 该交易所在区块的32字节 hash 值， 如果找不到则返回`null`.
+  - `blockHash`: `DATA`, 该交易所在区块的32字节 hash 值, 如果找不到则返回`null`.
   - `blockNumber`: `QUANTITY`  该交易所在区块的编号. 如果该区块处于挂起状态返回`null`.
   - `from`: `DATA`, 交易发起者的20字节地址.
   - `gas`: `QUANTITY`  gas 数量.
@@ -544,7 +570,7 @@ params: [
   - `hash`: `DATA`, 32字节的交易 hash 值
   - `input`: `DATA`  伴随交易发送的数据
   - `nonce`: `QUANTITY`  交易发起者的随机数
-  - `to`: `DATA`, 交易接收者的20字节地址 . 如果给交易是为了创建合约，此项返回`null`
+  - `to`: `DATA`, 交易接收者的20字节地址 . 如果给交易是为了创建合约,此项返回`null`
   - `transactionIndex`: `QUANTITY` 该项交易在区块中的编号. 如果该区块处于挂起状态返回`null`.
   - `value`: `QUANTITY` 转账金额
   - `v`: `QUANTITY`  加密算法还原编号
@@ -619,7 +645,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getTransactionByBlockHashAn
 
 ##### 参数
 
-1. `QUANTITY|TAG` - 区块编号，或者字符串 `"earliest"`, `"latest"` or `"pending"`
+1. `QUANTITY|TAG` - 区块编号,或者字符串 `"earliest"`, `"latest"` or `"pending"`
 2. `QUANTITY` - 交易在区块中的编号
 ```js
 params: [
@@ -667,10 +693,10 @@ params: [
   - `blockHash`: `DATA`, 该交易所在区块的32字节 hash 值
   - `blockNumber`: `QUANTITY` 该交易所在区块的编号
   - `from`: `DATA`, 交易发起者的20字节地址
-  - `to`: `DATA`, 交易接受者的20字节地址，如果是创建合约的交易则返回`null`
+  - `to`: `DATA`, 交易接受者的20字节地址,如果是创建合约的交易则返回`null`
   - `cumulativeGasUsed `: `QUANTITY ` 执行该交易累计花费的 gas 总量
   - `gasUsed `: `QUANTITY ` 单个交易花费的 gas 数量
-  - `contractAddress `: `DATA`, 合约地址，如果没有创建合约，此项为`null`
+  - `contractAddress `: `DATA`, 合约地址,如果没有创建合约,此项为`null`
   - `logs`: `Array` 该笔交易产生的 log 信息
 
 
@@ -718,9 +744,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getTransactionReceipt","par
   - `Object` 过滤器对象
   - `fromBlock`: `QUANTITY|TAG`  (选填, 默认值: `"latest"`) 起始区块编号, 或者字符串： `"latest"`,`"pending"`, `"earliest"` .
   - `toBlock`: `QUANTITY|TAG` - (选填, 默认值: `"latest"`) 截止区块编号, 或者字符串： `"latest"`,`"pending"`, `"earliest"` .
-  - `address`: `DATA|Array`, (选填)单个20字节的地址，或者一个地址列表，无论是合约地址还是钱包地址，都可以。
+  - `address`: `DATA|Array`, (选填)单个20字节的地址,或者一个地址列表,无论是合约地址还是钱包地址,都可以.
   - `topics`: `Array of DATA`,  (选填) 包含32字节“数据”主题的数组
-  - `blockhash`:  `DATA`, (选填) 某个区块hash 地址，如果填写此项，`fromBlock`和`toBlock`就不必填写了。
+  - `blockhash`:  `DATA`, (选填) 某个区块hash 地址,如果填写此项,`fromBlock`和`toBlock`就不必填写了.
 
 ```js
 params: [{
@@ -731,7 +757,7 @@ params: [{
 ##### 返回值
 
 ***
-- `Array` 日志对象数组，, 如果自上次查询以来没有任何更改，则为空数组
+- `Array` 日志对象数组,, 如果自上次查询以来没有任何更改,则为空数组
 
 
 - 设置过滤器的参数如下
@@ -739,11 +765,11 @@ params: [{
   - `removed`: `TAG` - 如果日志被移除则为`ture`,  如果是有效日志则为`false` .
   - `logIndex`: `QUANTITY` 日志在区块中的编号.
   - `transactionIndex`: `QUANTITY`  日志创建时交易在日志中的索引编号.如果日志挂起状态则返回 `null` .
-  - `transactionHash`: `DATA`, 该笔交易的 hash 值，如果日志挂起状态则返回 `null` .
-  - `blockHash`: `DATA`, 日志所在区块的 hash 值，如果区块挂起，或者日志处于挂起则返回 `null`.
-  - `blockNumber`: `QUANTITY` . 日志所在的区块编号，如果区块挂起，或者日志处于挂起则返回 `null`.
+  - `transactionHash`: `DATA`, 该笔交易的 hash 值,如果日志挂起状态则返回 `null` .
+  - `blockHash`: `DATA`, 日志所在区块的 hash 值,如果区块挂起,或者日志处于挂起则返回 `null`.
+  - `blockNumber`: `QUANTITY` . 日志所在的区块编号,如果区块挂起,或者日志处于挂起则返回 `null`.
   - `address`: `DATA`, 日志指向的20字节交易地址
-  - `data`: `DATA` -包含在日志中的非索引参数。
+  - `data`: `DATA` -包含在日志中的非索引参数.
   - `topics`: `Array of DATA` 数组中的数据
 
   ##### 示例

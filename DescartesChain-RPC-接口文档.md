@@ -69,7 +69,7 @@ dcarjs --rpc --rpccorsdomain "http://localhost:4242"
 
 ## JSON-RPC 方法
 
-* [personal.newAccount](#personal_newAccount)
+* [personal_newAccount](#personal_newAccount)
 * [dcar_accounts](#dcar_accounts)
 * [dcar_blockNumber](#dcar_blocknumber)
 * [dcar_getBalance](#dcar_getbalance)
@@ -91,23 +91,25 @@ dcarjs --rpc --rpccorsdomain "http://localhost:4242"
 
 
 ## JSON RPC API 引用方法
-
 ***
-#### personal.newAccount("passphrase")
+#### personal_newAccount("passphrase")
 创建新的账户地址
 ##### 参数
-1. `passphrase` - 账户的密码
+1. `passphrase`  账户的密码
 
 ##### 返回值
 `DATA`, 一个20字节的账户地址
 ##### 示例
 ```js
 // 请求
-
+curl -X POST --data
+{"jsonrpc":"2.0","method":"personal_newAccount","params":["test1234"],"id":1}
 
 // // 输出结果
 {
-
+  "jsonrpc": "2.0",
+      "id": 1,
+      "result": "Dc3bda2aaeec89e41dd5e9bf8f1895d1947366cc66"
 }
 ```
 

@@ -1,4 +1,3 @@
-# DescartesChain RPC 接口文档
 
 ## 关于 JSON RPC API
 

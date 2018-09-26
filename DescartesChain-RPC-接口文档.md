@@ -64,7 +64,7 @@ dcarjs --rpc --rpccorsdomain "http://localhost:4242"
 - `String "pending"` - 挂起状态/交易
 
 ## Curl 示例说明
-文档中我们用curl调用 rpc 接口,这是因为 --data 选项将内容类型设置为`application/x-www-form-urlencoding`.你也可以用别的方式来调用 RPC 接口.
+文档中我们用curl调用 rpc 接口,你也可以用别的方式来调用 RPC 接口.
 
 
 ## JSON-RPC 方法

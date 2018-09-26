@@ -1,4 +1,9 @@
 # DescartesChain RPC 接口文档
+## 快速启动
+笛卡尔融云链的节点程序名字叫：**dcarjs.1.0.0**   
+启动方法：  
+> ./dcarjs.1.0.0
+
 
 ## 关于 JSON RPC API
 
@@ -48,6 +53,8 @@ dcarjs --rpc --rpccorsdomain "http://localhost:4242"
 
 **UNFORMATTED DATA** 还有一种情况,账户地址要加前缀 "Dc",示例：
 - Dc30b53866764cf392208c838e387fa64a303e18dc
+
+账户地址以 Dc 开头，输入地址时：支持`Dc`或`dc`, 输出时默认`dc`.
 
 ## 默认区块参数
 

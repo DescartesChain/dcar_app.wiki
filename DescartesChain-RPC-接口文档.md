@@ -1,3 +1,5 @@
+# DescartesChain RPC 接口文档
+
 ## 关于 JSON RPC API
 
 笛卡尔链采用[JSON](http://json.org/)交换数据,它可以表示数字、字符串、值的有序序列和名称/值对的集合,是一种轻量级的数据交换格式,[JSON-RPC](http://www.jsonrpc.org/specification) 是一个轻量级远程过程调用(RPC)协议.这个规范主要定义了一些数据结构和它们的处理规则.它使用JSON作为数据格式.
@@ -64,7 +66,7 @@ dcarjs --rpc --rpccorsdomain "http://localhost:4242"
 - `String "pending"` - 挂起状态/交易
 
 ## Curl 示例说明
-文档中我们用curl调用 rpc 接口,你也可以用别的方式来调用 RPC 接口.
+文档中我们用curl调用 rpc 接口, 需要加  `-H "Content-Type: application/json"`，尾部指定调用的地址`localhost:4242`。你也可以用别的方式来调用 RPC 接口.
 
 
 ## JSON-RPC 方法
@@ -91,19 +93,20 @@ dcarjs --rpc --rpccorsdomain "http://localhost:4242"
 
 
 ## JSON RPC API 引用方法
+
 ***
 #### personal_newAccount("passphrase")
 创建新的账户地址
 ##### 参数
-1. `passphrase`  账户的密码
+1. `passphrase` - 账户的密码
 
 ##### 返回值
 `DATA`, 一个20字节的账户地址
 ##### 示例
 ```js
 // 请求
-curl -X POST --data
-{"jsonrpc":"2.0","method":"personal_newAccount","params":["test1234"],"id":1}
+curl -X POST -H "Content-Type: application/json"  --data
+'{"jsonrpc":"2.0","method":"personal_newAccount","params":["test1234"],"id":1}' localhost:4242
 
 // // 输出结果
 {
@@ -132,7 +135,7 @@ curl -X POST --data
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_accounts","params":[],"id":1}'
+curl -X POST -H "Content-Type: application/json"   --data '{"jsonrpc":"2.0","method":"dcar_accounts","params":[],"id":1}' localhost:4242
 
 // // 输出结果
 {
@@ -157,7 +160,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_accounts","params":[],"id":
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_blockNumber","params":[],"id":83}'
+curl -X POST -H "Content-Type: application/json"   --data '{"jsonrpc":"2.0","method":"dcar_blockNumber","params":[],"id":83}' localhost:4242
 
 // 输出结果
 {
@@ -192,7 +195,7 @@ params: [
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getBalance","params":["Dc30b53866764cf392208c838e387fa64a303e18dc", "latest"],"id":1}'
+curl -X POST -H "Content-Type: application/json"   --data '{"jsonrpc":"2.0","method":"dcar_getBalance","params":["Dc30b53866764cf392208c838e387fa64a303e18dc", "latest"],"id":1}' localhost:4242
 
 // // 输出结果
 {
@@ -218,7 +221,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getBalance","params":["Dc30
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_gasPrice","params":[],"id":73}'
+curl -X POST -H "Content-Type: application/json"   --data '{"jsonrpc":"2.0","method":"dcar_gasPrice","params":[],"id":73}' localhost:4242
 
 // 输出结果
 {
@@ -251,7 +254,7 @@ params: [
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getTransactionCount","params":["Dc30b53866764cf392208c838e387fa64a303e18dc","latest"],"id":1}'
+curl -X POST -H "Content-Type: application/json"   --data '{"jsonrpc":"2.0","method":"dcar_getTransactionCount","params":["Dc30b53866764cf392208c838e387fa64a303e18dc","latest"],"id":1}' localhost:4242
 
 // 结果
 {
@@ -287,7 +290,7 @@ params: [
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getBlockTransactionCountByNumber","params":["0x7b"],"id":1}'
+curl -X POST -H "Content-Type: application/json"   --data '{"jsonrpc":"2.0","method":"dcar_getBlockTransactionCountByNumber","params":["0x7b"],"id":1}' localhost:4242
 
 // 输出结果
 {
@@ -336,7 +339,7 @@ params: [{
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_sendTransaction","params":[{see above}],"id":1}'
+curl -X POST -H "Content-Type: application/json"   --data '{"jsonrpc":"2.0","method":"dcar_sendTransaction","params":[{see above}],"id":1}' localhost:4242
 
 // 输出结果
 {
@@ -370,7 +373,7 @@ params: ["0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb97
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_sendRawTransaction","params":[{see above}],"id":1}'
+curl -X POST -H "Content-Type: application/json"   --data '{"jsonrpc":"2.0","method":"dcar_sendRawTransaction","params":[{see above}],"id":1}' localhost:4242
 
 // 输出结果
 {
@@ -405,7 +408,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_sendRawTransaction","params
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_call","params":[{see above}],"id":1}'
+curl -X POST -H "Content-Type: application/json"   --data '{"jsonrpc":"2.0","method":"dcar_call","params":[{see above}],"id":1}' localhost:4242
 
 // 输出结果
 {
@@ -431,7 +434,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_call","params":[{see above}
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_estimateGas","params":[{see above}],"id":1}'
+curl -X POST -H "Content-Type: application/json"   --data '{"jsonrpc":"2.0","method":"dcar_estimateGas","params":[{see above}],"id":1}' localhost:4242
 
 // 输出结果
 {
@@ -486,7 +489,7 @@ params: [
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getBlockByHash","params":[" 0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d15c64b9 ", true],"id":1}'
+curl -X POST -H "Content-Type: application/json"  --data '{"jsonrpc":"2.0","method":"dcar_getBlockByHash","params":[" 0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d15c64b9 ", true],"id":1}' localhost:4242
 
 // 输出结果
 {
@@ -538,7 +541,7 @@ params: [
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getBlockByNumber","params":["0x29b", true],"id":1}'
+curl -X POST -H "Content-Type: application/json"  --data '{"jsonrpc":"2.0","method":"dcar_getBlockByNumber","params":["0x29b", true],"id":1}' localhost:4242
 ```
 
 结果与 [dcar_getBlockByHash](#dcar_getblockbyhash)相同
@@ -582,7 +585,7 @@ params: [
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getTransactionByHash","params":["088df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a7137fa6"],"id":1}'
+curl -X POST -H "Content-Type: application/json"  --data '{"jsonrpc":"2.0","method":"dcar_getTransactionByHash","params":["088df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a7137fa6"],"id":1}' localhost:4242
 
 // 输出结果
 {
@@ -633,7 +636,7 @@ params: [
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getTransactionByBlockHashAndIndex","params":["0771606e55d6b4ca35a1e670ec64341a6b75ee36d15c64b9d5145a99d0592102", "0x0"],"id":1}'
+curl -X POST -H "Content-Type: application/json"  --data '{"jsonrpc":"2.0","method":"dcar_getTransactionByBlockHashAndIndex","params":["0771606e55d6b4ca35a1e670ec64341a6b75ee36d15c64b9d5145a99d0592102", "0x0"],"id":1}' localhost:4242
 ```
 
 结果与[dcar_getTransactionByHash](#dcar_gettransactionbyhash)相同
@@ -663,7 +666,7 @@ params: [
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getTransactionByBlockNumberAndIndex","params":["0x1a8f", "0x0"],"id":1}'
+curl -X POST -H "Content-Type: application/json"  --data '{"jsonrpc":"2.0","method":"dcar_getTransactionByBlockNumberAndIndex","params":["0x1a8f", "0x0"],"id":1}' localhost:4242
 ```
 
 结果与[dcar_getTransactionByHash](#dcar_gettransactionbyhash)相同
@@ -711,7 +714,7 @@ params: [
 ##### 示例
 ```js
 // 请求
-curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getTransactionReceipt","params":["03d04e568238b5dc1ba6579132903239f854b143087c68db1b2168786408fcbc"],"id":1}'
+curl -X POST -H "Content-Type: application/json"  --data '{"jsonrpc":"2.0","method":"dcar_getTransactionReceipt","params":["03d04e568238b5dc1ba6579132903239f854b143087c68db1b2168786408fcbc"],"id":1}' localhost:4242
 
 // 输出结果
 {
@@ -777,7 +780,7 @@ params: [{
   ##### 示例
 ```js
   // 请求
-  curl -X POST --data '{"jsonrpc":"2.0","method":"dcar_getLogs","params":[{"topics":["0x000000000000000000000000374fa86e6ebf0b97ca94f51533167ce5edbc8e27"]}],"id":74}'
+  curl -X POST -H "Content-Type: application/json"  --data '{"jsonrpc":"2.0","method":"dcar_getLogs","params":[{"topics":["0x000000000000000000000000374fa86e6ebf0b97ca94f51533167ce5edbc8e27"]}],"id":74}' localhost:4242
 // Result
 {
   "id":1,
